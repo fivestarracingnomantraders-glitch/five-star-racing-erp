@@ -21,6 +21,6 @@ function adjustStock(name,delta){let p=db.products.find(x=>x.name===name);if(p)p
 function closeModal(){document.getElementById('modal').classList.remove('show')}
 function removeRow(kind,i){let key={product:'products',party:'parties',sale:'sales',purchase:'purchases',payment:'payments'}[kind];if(confirm('Delete this record?')){db[key].splice(i,1);save();render()}}
 function exportBackup(){let a=document.createElement('a'),blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='five-star-erp-backup.json';a.click();URL.revokeObjectURL(a.href)}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});render();
+Object.assign(window,{openForm,closeModal,filterRows,removeRow,exportBackup});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});render();
 })();
 </script></body></html>
