@@ -5,6 +5,7 @@
 </style></head><body><div class="shell"><aside class="side"><div class="brand">FIVE STAR RACING<small>NOMAN TRADERS · ERP</small></div><nav class="nav" id="nav"><button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button><button data-page="inventory">▤ &nbsp; Inventory</button><button data-page="parties">♙ &nbsp; Parties</button><button data-page="sales">↗ &nbsp; Sales</button><button data-page="purchases">↙ &nbsp; Purchases</button><button data-page="accounts">▣ &nbsp; Accounts</button></nav><div class="foot" style="color:#91a1c2">PKR · Pakistan</div></aside><main class="main"><header class="top"><strong id="pageTitle">Dashboard</strong><span class="user">Business Management System &nbsp; • &nbsp; Admin</span></header><div class="content" id="view"></div></main></div>
 <div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle">Add record</h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
 <script>
+(async()=>{
 const imported=await window.FIVE_STAR_IMPORT_READY;const KEY='fiveStarERP_v1';let db=JSON.parse(localStorage.getItem(KEY)||'null');if(!localStorage.getItem(KEY+'_master_import_v1')){if(!db||!['products','parties','sales','purchases','payments'].some(k=>(db[k]||[]).length)){db=imported;localStorage.setItem(KEY,JSON.stringify(db));}localStorage.setItem(KEY+'_master_import_v1','1')}if(!db)db=imported;let page='dashboard';
 const save=()=>localStorage.setItem(KEY,JSON.stringify(db));const money=n=>'PKR '+Number(n||0).toLocaleString('en-PK',{maximumFractionDigits:2});const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const sum=a=>a.reduce((s,x)=>s+Number(x.amount||0),0);
 function go(p){page=p;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('pageTitle').textContent=p[0].toUpperCase()+p.slice(1);render()}
@@ -20,4 +21,5 @@ function closeModal(){document.getElementById('modal').classList.remove('show')}
 function removeRow(kind,i){let key={product:'products',party:'parties',sale:'sales',purchase:'purchases',payment:'payments'}[kind];if(confirm('Delete this record?')){db[key].splice(i,1);save();render()}}
 function exportBackup(){let a=document.createElement('a'),blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='five-star-erp-backup.json';a.click();URL.revokeObjectURL(a.href)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});render();
-})();\n</script></body></html>
+})();
+</script></body></html>
